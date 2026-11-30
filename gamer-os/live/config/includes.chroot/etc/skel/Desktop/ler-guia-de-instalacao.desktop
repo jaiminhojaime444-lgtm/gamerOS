@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Ler guia de instalação
+Exec=firefox-esr /usr/share/doc/gameros/INSTALACAO.html
+Icon=text-html
+Terminal=false

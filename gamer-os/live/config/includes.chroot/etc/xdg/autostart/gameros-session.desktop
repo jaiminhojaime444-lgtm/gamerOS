@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Gamer OS - sessão
+Exec=/usr/local/bin/gameros-session
+OnlyShowIn=XFCE;

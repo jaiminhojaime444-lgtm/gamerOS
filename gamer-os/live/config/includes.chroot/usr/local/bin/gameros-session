@@ -1,0 +1,25 @@
+#!/bin/sh
+# Arranca a dock e o compositor e aplica o wallpaper (corre em cada início de sessão).
+WALL=/usr/share/backgrounds/gameros/wallpaper.png
+for m in $(xrandr --listmonitors 2>/dev/null | awk 'NR>1 {print $NF}'); do
+    xfconf-query -c xfce4-desktop -p "/backdrop/screen0/monitor$m/workspace0/last-image" -n -t string -s "$WALL" 2>/dev/null
+    xfconf-query -c xfce4-desktop -p "/backdrop/screen0/monitor$m/workspace0/image-style" -n -t int -s 5 2>/dev/null
+done
+MARCA="$HOME/.config/gameros/dock-configurada"
+if [ ! -f "$MARCA" ]; then
+    B=/net/launchpad/plank/docks/dock1
+    dconf write $B/theme "'GamerOS'"
+    dconf write $B/position "'bottom'"
+    dconf write $B/alignment "'center'"
+    dconf write $B/icon-size 52
+    dconf write $B/zoom-enabled true
+    dconf write $B/zoom-percent 140
+    dconf write $B/hide-mode "'none'"
+    mkdir -p "$(dirname "$MARCA")" && touch "$MARCA"
+fi
+# Compositor: tenta com blur (glx); se falhar (ex.: máquina virtual), usa modo simples
+if ! pgrep -x picom >/dev/null; then
+    picom --daemon --config "$HOME/.config/picom/picom.conf" 2>/dev/null \
+      || picom --daemon --backend xrender --no-vsync --corner-radius 14 2>/dev/null
+fi
+pgrep -x plank >/dev/null || (plank >/dev/null 2>&1 &)
