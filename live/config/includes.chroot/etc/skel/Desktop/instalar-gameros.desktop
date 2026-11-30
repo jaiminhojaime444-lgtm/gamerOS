@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar Gamer OS
+Comment=Abre o instalador (lê primeiro o guia de instalação!)
+Exec=sudo -E calamares
+Icon=/usr/share/gameros/icon.png
+Terminal=false
+Categories=System;
